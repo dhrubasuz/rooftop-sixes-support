@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#153c3e"><meta name="author" content="Dhruba Poudel"><meta name="last-modified-by" content="Dhruba Poudel">
+  <title>Rooftop Sixes · Play the over</title>
+  <meta name="description" content="Six balls on a Kathmandu rooftop. Play now and send your friend the very same over.">
+  <meta property="og:title" content="Rooftop Sixes · Can you beat my over?">
+  <meta property="og:description" content="Play the same six balls, right here in your browser.">
+  <meta property="og:image" content="https://dhrubasuz.github.io/rooftop-sixes-support/play/cover.jpg">
+  <link rel="stylesheet" href="play.css">
+</head>
+<body>
+  <main>
+    <header><a href="../" aria-label="Rooftop Sixes support">ROOFTOP SIXES</a><span>KATHMANDU</span></header>
+    <section id="intro">
+      <div class="poster"><img src="cover.jpg" alt="A batter swings above the rooftops of Kathmandu"><div class="poster-title"><p id="mode">DAILY OVER</p><h1>Rooftop<br>Sixes<span>.</span></h1></div></div>
+      <div class="panel"><h2 id="invitation">Today’s six balls</h2><p id="brief">Hit the rooftop tank for six. Your friends face exactly the same deliveries.</p><button id="start" class="primary">Play the over</button><a id="reset" href="./" hidden>Play today’s over</a></div>
+    </section>
+    <section id="game" hidden>
+      <div class="score"><div><small id="over-label">YOUR INNINGS</small><h2 id="runs">0 runs</h2></div><div class="target" id="target"></div></div>
+      <ol class="balls" id="balls" aria-label="Six deliveries"></ol>
+      <canvas id="pitch" width="720" height="720" aria-label="Kathmandu cricket pitch. Use the three shot buttons, or swipe on the pitch."></canvas>
+      <div class="panel controls"><p role="status" id="hint"></p><button class="primary" id="bowl">Bowl ball 1</button>
+        <div class="shots" aria-label="Shot targets"><button data-aim="-0.77">Tank <b>6</b></button><button data-aim="-0.19">Roof <b>4</b></button><button data-aim="0.30">Line <b>2</b></button></div>
+        <button id="sound" class="plain" aria-pressed="false">Sound off</button>
+      </div>
+    </section>
+    <section id="result" hidden><div class="strip"></div><div class="panel"><small>FINAL SCORECARD</small><h2 id="verdict" tabindex="-1"></h2><p id="comparison"></p><ol class="balls" id="result-balls" aria-label="Your six deliveries"></ol>
+      <a class="primary" id="whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Challenge on WhatsApp</a>
+      <button id="again">Play again · same six</button><button id="copy" class="plain">Copy challenge link</button><p id="copy-status" role="status"></p>
+      <input id="manual" aria-label="Select and copy your challenge link" readonly hidden>
+    </div></section>
+    <noscript><p>Enable JavaScript to play this six-ball over.</p></noscript>
+    <footer><a href="../privacy.html">Privacy</a><span>Megamind Apps</span></footer>
+  </main>
+  <script type="module" src="play.mjs"></script>
+</body></html>
