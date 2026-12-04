@@ -129,8 +129,13 @@ if(!challenge){
     $('sound').textContent=soundOn?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(soundOn));
   };
   $('copy').onclick=async()=>{
-    try{await navigator.clipboard.writeText(challengeURL());$('copy-status').textContent='Challenge link copied.';}
-    catch{$('manual').hidden=false;$('manual').value=challengeURL();$('manual').select();$('copy-status').textContent='Select and copy this link.';}
+    const url=challengeURL();
+    $('manual').value=url;$('manual').hidden=false;
+    $('copy-status').textContent='Select and copy this link.';
+    try{
+      await navigator.clipboard.writeText(url);
+      $('manual').hidden=true;$('copy-status').textContent='Challenge link copied.';
+    }catch{$('manual').select();}
   };
   document.addEventListener('visibilitychange',()=>{
     if(phase!=='bowl'&&phase!=='flight')return;
